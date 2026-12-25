@@ -1,6 +1,6 @@
 # Ne İzlesem?
 
-[Canlı site](https://alperenduzen.github.io/ne-izlesem/)
+[Canlı site](https://alperenduzen.github.io/ne-izlesem/) · [GitHub deposu](https://github.com/AlperenDuzen/ne-izlesem)
 
 Ne İzlesem?, izlemek istediğiniz şeyi birkaç kelimeyle veya bir cümleyle tarif ederek film ve dizi bulmanızı sağlar. CEN303 Web Mobil Programlama final projesi için HTML, CSS ve JavaScript ile geliştirildi.
 
