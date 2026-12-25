@@ -1,5 +1,7 @@
 # Ne İzlesem?
 
+[Canlı site](https://alperenduzen.github.io/ne-izlesem/)
+
 Ne İzlesem?, izlemek istediğiniz şeyi birkaç kelimeyle veya bir cümleyle tarif ederek film ve dizi bulmanızı sağlar. CEN303 Web Mobil Programlama final projesi için HTML, CSS ve JavaScript ile geliştirildi.
 
 Arşivde **2.243 film** ve **691 dizi** olmak üzere toplam **2.934 yapım** var.
