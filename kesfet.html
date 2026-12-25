@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Film ve dizileri ada, türe ve yıla göre filtrele.">
+  <title>Keşfet | Ne İzlesem?</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=optional" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/tema.js"></script>
+</head>
+<body>
+  <a class="atla-link" href="#ana-icerik">İçeriğe geç</a>
+
+  <header class="site-ust">
+    <div class="kapsayici ust-ic">
+      <a class="logo" href="index.html">
+        <img src="img/logo.svg" alt="Ne İzlesem? logosu" width="36" height="36">
+        <span>Ne İzlesem?</span>
+      </a>
+      <button class="menu-dugme" id="menu-dugme" aria-expanded="false" aria-controls="ana-menu" aria-label="Menüyü aç">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="ana-menu" id="ana-menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="index.html#nasil-calisir">Nasıl Çalışır?</a></li>
+          <li><a href="kesfet.html" aria-current="page">Keşfet</a></li>
+          <li><a href="listem.html">Listem <span class="liste-sayac" data-liste-sayac></span></a></li>
+          <li><a href="oner.html">Film Öner</a></li>
+        </ul>
+        <button class="tema-dugme" id="tema-dugme" type="button" aria-label="Karanlık moda geç">
+          <span class="tema-ikon" aria-hidden="true">🌙</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="ana-icerik" class="kapsayici sayfa">
+    <section aria-labelledby="kesfet-baslik">
+      <h1 id="kesfet-baslik">Keşfet</h1>
+        <p class="sayfa-aciklama">Arşivde 2.934 film ve dizi var.</p>
+
+      <form class="filtreler" id="filtreler" role="search" autocomplete="off">
+        <div class="filtre filtre-genis">
+          <label for="kesfet-ara">Ada göre ara</label>
+          <input type="search" id="kesfet-ara" placeholder="Örn. Matrix, Dark, Babam…">
+        </div>
+        <div class="filtre">
+          <label for="tip-filtre">Film / Dizi</label>
+          <select id="tip-filtre">
+            <option value="hepsi">Hepsi</option>
+            <option value="film">Filmler</option>
+            <option value="dizi">Diziler</option>
+          </select>
+        </div>
+        <div class="filtre">
+          <label for="tur-filtre">Tür</label>
+          <select id="tur-filtre">
+            <option value="hepsi">Tüm türler</option>
+          </select>
+        </div>
+        <div class="filtre">
+          <label for="siralama">Sırala</label>
+          <select id="siralama">
+            <option value="imdb">En yüksek IMDb puanı</option>
+            <option value="yeni">En yeni</option>
+            <option value="eski">En eski</option>
+            <option value="ad">Ada göre (A–Z)</option>
+            <option value="populer">En çok oy alan</option>
+              <option value="sure-kisa" disabled>En kısa film</option>
+              <option value="sure-uzun" disabled>En uzun film</option>
+          </select>
+        </div>
+        <details class="ileri-filtreler filtre-genis">
+          <summary>Gelişmiş filtreler</summary>
+          <div class="ileri-filtre-izgara">
+            <fieldset class="alan filtre-genis">
+              <legend>Ek türler (hepsi eşleşmeli)</legend>
+              <div id="ek-turler" class="filtre-secimleri"></div>
+            </fieldset>
+            <div class="filtre">
+              <label for="yil-min">İlk yıl</label>
+              <input id="yil-min" type="number" min="1880" max="2100" placeholder="Örn. 2000">
+            </div>
+            <div class="filtre">
+              <label for="yil-max">Son yıl</label>
+              <input id="yil-max" type="number" min="1880" max="2100" placeholder="Örn. 2024">
+            </div>
+            <div class="filtre">
+              <label for="puan-min">En düşük IMDb puanı</label>
+              <input id="puan-min" type="number" min="0" max="10" step="0.1" placeholder="0">
+            </div>
+            <div class="filtre">
+              <label for="puan-max">En yüksek IMDb puanı</label>
+              <input id="puan-max" type="number" min="0" max="10" step="0.1" placeholder="10">
+            </div>
+              <div class="filtre">
+                <label for="sure-min">Film süresi (en az, dk)</label>
+                <input id="sure-min" type="number" min="1" max="10000" placeholder="Örn. 60" disabled>
+              </div>
+              <div class="filtre">
+                <label for="sure-max">Film süresi (en çok, dk)</label>
+                <input id="sure-max" type="number" min="1" max="10000" placeholder="Örn. 120" disabled>
+              </div>
+            <div class="filtre">
+              <label for="ulke-filtre">Yapım ülkesi</label>
+              <select id="ulke-filtre" disabled><option value="">Ülke bilgisi yükleniyor</option></select>
+            </div>
+            <div class="filtre">
+              <label for="etiket-filtre">Etiket</label>
+              <select id="etiket-filtre"><option value="">Tüm etiketler</option></select>
+            </div>
+            <div class="filtre">
+              <label for="izleme-filtre">İzleme durumu</label>
+              <select id="izleme-filtre">
+                <option value="">Tümü</option>
+                <option value="izlenecek">İzleyeceğim</option>
+                <option value="izleniyor">İzliyorum</option>
+                <option value="izlendi">İzledim</option>
+                <option value="favoriler">Favorilerim</option>
+                <option value="listede-degil">Listemde olmayanlar</option>
+              </select>
+            </div>
+            <fieldset class="alan">
+              <legend>Koleksiyonlar</legend>
+              <div class="filtre-secimleri">
+                <label><input type="checkbox" id="mini-filtre"> Mini dizi</label>
+                <label><input type="checkbox" id="anime-filtre"> Anime</label>
+                <label><input type="checkbox" id="yerli-filtre"> Yerli</label>
+              </div>
+            </fieldset>
+          </div>
+        </details>
+        <div class="filtre-genis filtre-alt">
+          <p id="aktif-filtreler" class="sonuc-durum" aria-live="polite"></p>
+          <button type="button" class="dugme dugme-ikincil" id="arama-havuzunu-kaldir" hidden>Aramayı kaldır</button>
+          <button type="button" class="dugme dugme-ikincil" id="filtre-sifirla">Filtreleri sıfırla</button>
+        </div>
+      </form>
+
+      <div class="bolum-ust">
+        <p class="sonuc-durum" id="kesfet-durum" aria-live="polite"></p>
+        <button class="dugme dugme-ikincil" id="kesfet-rastgele" type="button" aria-haspopup="dialog">🎲 Bu listeden rastgele</button>
+      </div>
+      <div class="kart-izgara" id="kesfet-sonuclar"></div>
+      <button class="dugme dugme-ikincil daha-fazla" id="kesfet-daha-fazla" type="button" hidden>Daha fazla göster</button>
+    </section>
+  </main>
+
+  <dialog class="detay cark-pencere" id="cark-pencere" aria-labelledby="cark-pencere-baslik">
+    <button class="detay-kapat" id="cark-pencere-kapat" type="button" aria-label="Kapat">×</button>
+    <div class="cark-pencere-ic">
+      <h2 id="cark-pencere-baslik">🎡 Şans Çarkı</h2>
+      <p class="bolum-aciklama" id="cark-pencere-bilgi"></p>
+      <div id="kesfet-cark-kap"></div>
+    </div>
+  </dialog>
+
+  <dialog class="detay" id="detay" aria-labelledby="detay-baslik">
+    <button class="detay-kapat" id="detay-kapat" type="button" aria-label="Kapat">×</button>
+    <div id="detay-icerik"></div>
+  </dialog>
+
+  <footer class="site-alt">
+    <div class="kapsayici alt-ic">
+      <p>© 2026 Ne İzlesem? · CEN303 Web Mobil Programlama final projesi</p>
+      <p>Özetler: <a href="https://tr.wikipedia.org" target="_blank" rel="noopener">Vikipedi</a> · Puanlar: IMDb · Görsel lisansları detayda.</p>
+    </div>
+  </footer>
+
+  <script src="js/zenginveri.js"></script>
+  <script src="js/ortak.js"></script>
+  <script src="js/aramabilgileri.js"></script>
+  <script src="js/karakterler.js"></script>
+  <script src="js/arama.js"></script>
+  <script src="js/rastgele.js"></script>
+  <script src="js/kesfet.js"></script>
+</body>
+</html>

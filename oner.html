@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Arşivde olmayan bir film ya da dizi öner.">
+  <title>Film Öner | Ne İzlesem?</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=optional" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/tema.js"></script>
+</head>
+<body>
+  <a class="atla-link" href="#ana-icerik">İçeriğe geç</a>
+
+  <header class="site-ust">
+    <div class="kapsayici ust-ic">
+      <a class="logo" href="index.html">
+        <img src="img/logo.svg" alt="Ne İzlesem? logosu" width="36" height="36">
+        <span>Ne İzlesem?</span>
+      </a>
+      <button class="menu-dugme" id="menu-dugme" aria-expanded="false" aria-controls="ana-menu" aria-label="Menüyü aç">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="ana-menu" id="ana-menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="index.html#nasil-calisir">Nasıl Çalışır?</a></li>
+          <li><a href="kesfet.html">Keşfet</a></li>
+          <li><a href="listem.html">Listem <span class="liste-sayac" data-liste-sayac></span></a></li>
+          <li><a href="oner.html" aria-current="page">Film Öner</a></li>
+        </ul>
+        <button class="tema-dugme" id="tema-dugme" type="button" aria-label="Karanlık moda geç">
+          <span class="tema-ikon" aria-hidden="true">🌙</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="ana-icerik" class="kapsayici sayfa sayfa-dar">
+    <section aria-labelledby="oner-baslik">
+      <h1 id="oner-baslik">Arşivde olmayan bir yapım öner</h1>
+      <p class="sayfa-aciklama">Önerin ve taslağın yalnızca bu tarayıcıda saklanır.</p>
+
+      <form class="form" id="oner-formu" novalidate>
+        <div class="alan" id="taslak-kurtarma" hidden>
+          <label for="kayitli-taslak">Kayıtlı taslaklar</label>
+          <select id="kayitli-taslak"><option value="">Taslak seç</option></select>
+        </div>
+        <div class="form-satir">
+          <div class="alan">
+            <label for="ad">Adın <span class="zorunlu" aria-hidden="true">*</span></label>
+            <input type="text" id="ad" name="ad" required minlength="2" maxlength="50" autocomplete="name" aria-describedby="ad-hata">
+            <p class="alan-hata" id="ad-hata"></p>
+          </div>
+          <div class="alan">
+            <label for="eposta">E-posta <span class="zorunlu" aria-hidden="true">*</span></label>
+            <input type="email" id="eposta" name="eposta" required maxlength="100" autocomplete="email" aria-describedby="eposta-hata">
+            <p class="alan-hata" id="eposta-hata"></p>
+          </div>
+        </div>
+
+        <div class="alan">
+          <label for="yapim-adi">Film / dizi adı <span class="zorunlu" aria-hidden="true">*</span></label>
+          <input type="text" id="yapim-adi" name="yapimAdi" required minlength="2" maxlength="100" aria-describedby="yapim-adi-hata">
+          <p class="alan-hata" id="yapim-adi-hata"></p>
+        </div>
+
+        <fieldset class="alan">
+          <legend>Türü <span class="zorunlu" aria-hidden="true">*</span></legend>
+          <div class="radyo-grup">
+            <label class="radyo"><input type="radio" name="tip" value="film" required> Film</label>
+            <label class="radyo"><input type="radio" name="tip" value="dizi"> Dizi</label>
+          </div>
+          <p class="alan-hata" id="tip-hata"></p>
+        </fieldset>
+
+        <div class="alan">
+          <label for="kelimeler">Anahtar kelimeler <span class="zorunlu" aria-hidden="true">*</span></label>
+          <input type="text" id="kelimeler" name="kelimeler" required placeholder="Örn. uzay, hayatta kalma, eğlenceli" aria-describedby="kelimeler-ipucu kelimeler-hata">
+          <p class="alan-ipucu" id="kelimeler-ipucu">En az 3 kelime yaz. Virgülle ayır.</p>
+          <p class="alan-hata" id="kelimeler-hata"></p>
+        </div>
+
+        <div class="alan">
+          <label for="not">Not</label>
+          <textarea id="not" name="not" rows="4" maxlength="500" aria-describedby="not-sayac not-hata"></textarea>
+          <p class="alan-ipucu" id="not-sayac">0 / 500</p>
+          <p class="alan-hata" id="not-hata"></p>
+        </div>
+
+        <p class="alan-hata" id="kayit-hata" role="alert"></p>
+        <div class="form-alt">
+          <button class="dugme dugme-ana" type="submit">Öneriyi kaydet</button>
+          <button class="dugme dugme-ikincil" type="reset" id="formu-temizle">Temizle</button>
+        </div>
+      </form>
+
+      <div class="basari" id="basari" hidden tabindex="-1">
+        <p class="basari-baslik">Teşekkürler! 🎬</p>
+        <p id="basari-mesaj"></p>
+        <button class="dugme dugme-ikincil" id="yeni-oneri" type="button">Yeni öneri</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-alt">
+    <div class="kapsayici alt-ic">
+      <p>© 2026 Ne İzlesem? · CEN303 Web Mobil Programlama final projesi</p>
+      <p>Özetler: <a href="https://tr.wikipedia.org" target="_blank" rel="noopener">Vikipedi</a> · Puanlar: IMDb · Görsel lisansları detayda.</p>
+    </div>
+  </footer>
+
+  <script src="js/ortak.js"></script>
+  <script src="js/oner.js"></script>
+</body>
+</html>

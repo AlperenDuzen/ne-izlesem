@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="İzleyeceğin ve izlediğin film ve diziler.">
+  <title>Listem | Ne İzlesem?</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=optional" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/tema.js"></script>
+</head>
+<body>
+  <a class="atla-link" href="#ana-icerik">İçeriğe geç</a>
+
+  <header class="site-ust">
+    <div class="kapsayici ust-ic">
+      <a class="logo" href="index.html">
+        <img src="img/logo.svg" alt="Ne İzlesem? logosu" width="36" height="36">
+        <span>Ne İzlesem?</span>
+      </a>
+      <button class="menu-dugme" id="menu-dugme" aria-expanded="false" aria-controls="ana-menu" aria-label="Menüyü aç">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="ana-menu" id="ana-menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="index.html#nasil-calisir">Nasıl Çalışır?</a></li>
+          <li><a href="kesfet.html">Keşfet</a></li>
+          <li><a href="listem.html" aria-current="page">Listem <span class="liste-sayac" data-liste-sayac></span></a></li>
+          <li><a href="oner.html">Film Öner</a></li>
+        </ul>
+        <button class="tema-dugme" id="tema-dugme" type="button" aria-label="Karanlık moda geç">
+          <span class="tema-ikon" aria-hidden="true">🌙</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="ana-icerik" class="kapsayici sayfa">
+    <section aria-labelledby="listem-baslik">
+      <h1 id="listem-baslik">Listem</h1>
+      <p class="sayfa-aciklama">Listen bu tarayıcıda saklanır.</p>
+
+      <div class="sekmeler" role="tablist" aria-label="Liste türü">
+        <button class="sekme aktif" id="sekme-izlenecek" role="tab" aria-selected="true" aria-controls="liste-panel" data-sekme="izlenecek" type="button">
+          İzleyeceğim <span class="rozet" id="sayi-izlenecek">0</span>
+        </button>
+        <button class="sekme" id="sekme-izleniyor" role="tab" aria-selected="false" aria-controls="liste-panel" data-sekme="izleniyor" type="button">
+          İzliyorum <span class="rozet" id="sayi-izleniyor">0</span>
+        </button>
+        <button class="sekme" id="sekme-izlendi" role="tab" aria-selected="false" aria-controls="liste-panel" data-sekme="izlendi" type="button">
+          İzlediklerim <span class="rozet" id="sayi-izlendi">0</span>
+        </button>
+        <button class="sekme" id="sekme-favoriler" role="tab" aria-selected="false" aria-controls="liste-panel" data-sekme="favoriler" type="button">
+          Favoriler <span class="rozet" id="sayi-favoriler">0</span>
+        </button>
+      </div>
+
+      <div id="liste-panel" role="tabpanel" aria-labelledby="sekme-izlenecek">
+        <div class="liste-araclari">
+          <div class="filtre">
+            <label for="liste-ara">Listede ara</label>
+            <input id="liste-ara" type="search" placeholder="Yapım adı">
+          </div>
+          <div class="filtre">
+            <label for="liste-tip">Yapım türü</label>
+            <select id="liste-tip"><option value="hepsi">Hepsi</option><option value="film">Film</option><option value="dizi">Dizi</option></select>
+          </div>
+          <div class="filtre">
+            <label for="liste-sira">Sırala</label>
+            <select id="liste-sira"><option value="">Eklenme sırası</option><option value="imdb">IMDb</option><option value="yil">En yeni</option><option value="ad">Ada göre</option></select>
+          </div>
+          <div class="liste-yedek">
+            <button type="button" class="dugme dugme-ikincil" id="liste-disa-aktar">Dışa aktar</button>
+            <button type="button" class="dugme dugme-ikincil" id="liste-ice-aktar">İçe aktar</button>
+            <input id="liste-dosya" type="file" accept=".json,application/json" hidden>
+          </div>
+        </div>
+        <p id="liste-aktarma-durum" role="status" class="sonuc-durum"></p>
+        <p id="liste-istatistik" class="sonuc-durum"></p>
+        <p class="sonuc-durum" id="liste-durum" aria-live="polite"></p>
+        <div class="bos-durum" id="bos-durum" hidden>
+          <img src="img/bos-liste.svg" alt="Boş patlamış mısır kovası" width="200" height="140">
+          <p id="bos-mesaj">Bu liste boş.</p>
+          <a class="dugme dugme-ana" href="index.html">Bir şeyler bul</a>
+        </div>
+        <div class="kart-izgara" id="liste-sonuclar"></div>
+        <div class="daha-fazla"><button type="button" id="liste-daha-fazla" class="dugme dugme-ikincil" hidden>Daha fazla göster</button></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="detay" id="detay" aria-labelledby="detay-baslik">
+    <button class="detay-kapat" id="detay-kapat" type="button" aria-label="Kapat">×</button>
+    <div id="detay-icerik"></div>
+  </dialog>
+
+  <footer class="site-alt">
+    <div class="kapsayici alt-ic">
+      <p>© 2026 Ne İzlesem? · CEN303 Web Mobil Programlama final projesi</p>
+      <p>Özetler: <a href="https://tr.wikipedia.org" target="_blank" rel="noopener">Vikipedi</a> · Puanlar: IMDb · Görsel lisansları detayda.</p>
+    </div>
+  </footer>
+
+  <script src="js/zenginveri.js"></script>
+  <script src="js/ortak.js"></script>
+  <script src="js/aramabilgileri.js"></script>
+  <script src="js/arama.js"></script>
+  <script src="js/listem.js"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Film ve dizileri anahtar kelimeyle veya cümleyle ara.">
+  <title>Ne İzlesem? | Film ve dizi ara</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=optional" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/tema.js"></script>
+</head>
+<body>
+  <a class="atla-link" href="#ana-icerik">İçeriğe geç</a>
+
+  <header class="site-ust">
+    <div class="kapsayici ust-ic">
+      <a class="logo" href="index.html">
+        <img src="img/logo.svg" alt="Ne İzlesem? logosu" width="36" height="36">
+        <span>Ne İzlesem?</span>
+      </a>
+      <button class="menu-dugme" id="menu-dugme" aria-expanded="false" aria-controls="ana-menu" aria-label="Menüyü aç">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="ana-menu" id="ana-menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html" aria-current="page">Ana Sayfa</a></li>
+          <li><a href="index.html#nasil-calisir">Nasıl Çalışır?</a></li>
+          <li><a href="kesfet.html">Keşfet</a></li>
+          <li><a href="listem.html">Listem <span class="liste-sayac" data-liste-sayac></span></a></li>
+          <li><a href="oner.html">Film Öner</a></li>
+        </ul>
+        <button class="tema-dugme" id="tema-dugme" type="button" aria-label="Karanlık moda geç">
+          <span class="tema-ikon" aria-hidden="true">🌙</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="ana-icerik">
+    <section class="hero">
+      <div class="kapsayici hero-ic">
+        <h1>Bu akşam <span class="vurgu">ne izlesem?</span></h1>
+        <p class="hero-aciklama">2.934 yapım arasında ada, türe veya konuya göre ara.</p>
+
+        <form class="arama-formu" id="arama-formu" role="search" autocomplete="off">
+          <fieldset class="tip-secici" id="tip-secici">
+            <legend class="gizli">Ne arıyorsun?</legend>
+            <input type="radio" name="tip" id="tip-hepsi" value="hepsi" checked>
+            <label for="tip-hepsi">Hepsi</label>
+            <input type="radio" name="tip" id="tip-film" value="film">
+            <label for="tip-film">Film</label>
+            <input type="radio" name="tip" id="tip-dizi" value="dizi">
+            <label for="tip-dizi">Dizi</label>
+          </fieldset>
+          <label class="gizli" for="anahtar-input">Anahtar kelime ya da cümle</label>
+          <div class="arama-alan">
+            <div class="etiket-kutusu-kap">
+              <div class="etiket-kutusu" id="etiket-kutusu">
+                <ul class="secili-etiketler" id="secili-etiketler" aria-label="Seçili anahtar kelimeler"></ul>
+                <input type="text" id="anahtar-input" placeholder="Örn. 2010 sonrası bilim kurgu filmleri" maxlength="300"
+                       role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-describedby="arama-ipucu" aria-autocomplete="list" aria-controls="oneri-listesi">
+              </div>
+              <!-- Kutu kaydırılınca öneriler kesilmesin. -->
+              <ul class="oneri-listesi" id="oneri-listesi" role="listbox" hidden></ul>
+            </div>
+            <p class="arama-ipucu" id="arama-ipucu">Bir kelimeyi veya konuyu dışlamak için başına - koy. <code>aksiyon -korku</code> aksiyon yapımlarını bulur, korku türündekileri çıkarır.</p>
+          </div>
+          <div class="arama-dugmeler">
+            <button class="dugme dugme-ana" type="submit">Bul</button>
+            <button class="dugme dugme-ikincil" id="rastgele-dugme" type="button">🎲 Rastgele</button>
+          </div>
+        </form>
+        <p class="hata-mesaji" id="arama-hata" role="alert"></p>
+
+        <div class="secim-satiri" id="ruh-hali">
+          <span class="secim-satiri-baslik">Ruh haline göre seç</span>
+          <button type="button" data-ruh-hali="eglence">😂 Kafa dağıtmalık</button>
+          <button type="button" data-ruh-hali="gizem">🤯 Beyin yakan</button>
+          <button type="button" data-ruh-hali="duygu">😭 Ağlatan</button>
+          <button type="button" data-ruh-hali="gerilim">😱 Gerilimli</button>
+          <button type="button" data-ruh-hali="uzay">🚀 Uzak diyarlar</button>
+          <button type="button" data-ruh-hali="yerli">🧿 Yerli</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sonuclar-bolumu kapsayici" id="sonuclar-bolumu" hidden aria-labelledby="sonuclar-baslik">
+      <div class="bolum-ust">
+        <h2 id="sonuclar-baslik">Arama sonuçları</h2>
+        <p class="sonuc-durum" id="sonuc-durum" aria-live="polite"></p>
+        <a id="kesfet-gec" class="dugme dugme-ikincil" href="kesfet.html">Keşfet'te filtrele ↗</a>
+      </div>
+      <div class="kart-izgara" id="sonuclar"></div>
+      <button class="dugme dugme-ikincil daha-fazla" id="daha-fazla" type="button" hidden>Daha fazla göster</button>
+    </section>
+
+    <section class="cark-bolumu kapsayici" id="sans-carki" aria-labelledby="cark-baslik" data-belir>
+      <h2 id="cark-baslik">🎡 Şans Çarkı</h2>
+      <p class="bolum-aciklama">Karar veremedin mi? Çevir, şansına ne çıkarsa.</p>
+      <div id="cark-kap">
+        <div class="iskelet iskelet-cark" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="nasil-calisir" id="nasil-calisir" aria-labelledby="nasil-baslik">
+      <div class="kapsayici">
+        <h2 id="nasil-baslik">Nasıl çalışır?</h2>
+        <div class="adimlar">
+          <article class="adim" data-belir>
+            <span class="adim-ikon" aria-hidden="true">✍️</span>
+            <h3>Kelime, cümle veya ad</h3>
+            <p>Önerilerden seç veya virgülle ayır. <code>hacker, aksiyon</code> iki kelimeyi de arar. <code>hacker, -korku</code> korkuyu dışlar. En az bir kelimeyi eksisiz yaz.</p>
+            <p>Konuyu anlat. <code>Rüyalara girip fikir çalan bir ekip</code> gibi. Arama ekleri ve eş anlamlıları da tanır. Örneğin <code>komik</code> ile komedi bulabilirsin.</p>
+            <p>Türkçe, orijinal veya diğer adları yaz. <code>Başlangıç</code> ve <code>Inception 2010</code> aynı filmi bulur. <code>Incepton</code> gibi küçük hatalar da kabul edilir. Karakter için <code>Kenzo Tenma</code> gibi tam ad yaz.</p>
+          </article>
+          <article class="adim" data-belir>
+            <span class="adim-ikon" aria-hidden="true">🔗</span>
+            <h3>Koşulları birleştir</h3>
+            <p>Film, Dizi veya Hepsi’ni seç. <code>2010 sonrası IMDb 8 ve üzeri suç ve gerilim dizileri</code> iki türü de şart koşar. Biri yeterliyse <code>suç veya gerilim dizileri</code> yaz.</p>
+            <p>Yıl için <code>1990’lar</code>, <code>2000-2010</code>, <code>2020 yapımı</code> veya <code>2015 öncesi</code> yaz. Puan için <code>IMDb 7,5-8,5</code>, <code>IMDb &lt; 7</code> veya <code>IMDb = 8</code> kullan.</p>
+            <p>Ülke ve etiketleri de ekle. <code>Yerli mini diziler</code>, <code>Kore yapımı filmler</code>, <code>romantik olmayan anime dizileri</code> veya <code>hızlı tempo</code> gibi.</p>
+          </article>
+          <article class="adim" data-belir>
+            <span class="adim-ikon" aria-hidden="true">🏆</span>
+            <h3>Sonuçları daralt</h3>
+            <p>Arama etiketlere, türlere ve konuya bakar. En çok kelimeyle eşleşenler veya cümleye en yakın sonuçlar üstte. IMDb puanı ve oy sayısı da etkili.</p>
+            <p>Keşfet’te adın bir kısmını yaz. Örneğin <code>Matrix</code>. Ülke, tür, etiket, yıl, puan ve film süresini seç. Örneğin 2010 sonrası, IMDb 8 üstü, 120 dakikadan kısa Fransız dramları.</p>
+            <p>İzleme durumunu veya favorilerini seç. Mini dizi, anime ve yerli koleksiyonlarına bak. Ada, yıla, puana, oy sayısına veya film süresine göre sırala. Örneğin en kısa filmi üste al. Şans Çarkı’nı bu listeyle çevir.</p>
+          </article>
+        </div>
+
+        <div class="demo" id="demo" data-belir>
+          <div class="demo-ust">
+            <span class="demo-noktalar" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="demo-etiket">Canlı örnek</span>
+            <button class="dugme dugme-kucuk" id="demo-tekrar" type="button">Tekrar oynat</button>
+          </div>
+          <div class="demo-kutu" aria-hidden="true">
+            <ul class="secili-etiketler" id="demo-etiketler"></ul>
+            <span class="demo-yazi" id="demo-yazi"></span><span class="imlec"></span>
+          </div>
+          <p class="demo-durum" id="demo-durum" aria-live="polite">Örnek arama başlıyor…</p>
+          <div class="kart-izgara kart-izgara-demo" id="demo-sonuclar"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="detay" id="detay" aria-labelledby="detay-baslik">
+    <button class="detay-kapat" id="detay-kapat" type="button" aria-label="Kapat">×</button>
+    <div id="detay-icerik"></div>
+  </dialog>
+
+  <footer class="site-alt">
+    <div class="kapsayici alt-ic">
+      <p>© 2026 Ne İzlesem? · CEN303 Web Mobil Programlama final projesi</p>
+      <p>Özetler: <a href="https://tr.wikipedia.org" target="_blank" rel="noopener">Vikipedi</a> · Puanlar: IMDb · Görsel lisansları detayda.</p>
+    </div>
+  </footer>
+
+  <script src="js/zenginveri.js"></script>
+  <script src="js/ortak.js"></script>
+  <script src="js/aramabilgileri.js"></script>
+  <script src="js/karakterler.js"></script>
+  <script src="js/arama.js"></script>
+  <script src="js/rastgele.js"></script>
+  <script src="js/anasayfa.js"></script>
+</body>
+</html>
